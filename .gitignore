@@ -1,0 +1,8 @@
+var/
+__pycache__/
+*.pyc
+.env
+agent/memory/*.md
+!agent/memory/README.md
+docs/video-script.md
+docs/video-script.pdf

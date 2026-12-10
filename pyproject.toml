@@ -1,0 +1,9 @@
+[project]
+name = "always-on-harness"
+version = "1.0.0"
+description = "A minimal always-on personal agent harness: inbox, timers, memory, permissions, outbox."
+requires-python = ">=3.11"
+dependencies = []          # stdlib only, on purpose
+
+[project.scripts]
+agentctl = "harness.agentctl:main"

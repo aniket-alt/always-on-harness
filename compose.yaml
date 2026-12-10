@@ -1,0 +1,27 @@
+# Three processes, one database. Kill any of them and restart it; the queues
+# are intact, because no state lives inside a process.
+x-common: &common
+  build: .
+  restart: unless-stopped
+  env_file: [.env]
+  volumes:
+    - ./var:/app/var               # the database
+    - ./agent:/app/agent           # the agent's workspace and memory
+    - ~/.claude:/root/.claude      # Claude Code credentials from the host
+  environment:
+    HARNESS_DB: /app/var/harness.db
+    HARNESS_AGENT_DIR: /app/agent
+
+services:
+  worker:
+    <<: *common
+    command: python3 -m harness.worker
+
+  scheduler:
+    <<: *common
+    command: python3 -m harness.scheduler
+
+  telegram:
+    <<: *common
+    command: python3 channels/telegram.py
+    profiles: ["telegram"]          # docker compose --profile telegram up -d
