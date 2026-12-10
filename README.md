@@ -6,7 +6,7 @@ around it — the inbox, timers, memory, permissions and outbox — is this repo
 
 Stdlib-only Python. No framework, no `pip install`, ~2,100 lines.
 
-**[Watch the demo (13 min)](https://drive.google.com/file/d/1RSDVAvnylJygHTpFqQcPyiU3Z8l3tO0D/view?usp=sharing)** — architecture walkthrough, then a live run: the agent writes to memory, survives a restart, schedules its own wake-up, and blocks on a human approval before touching the filesystem.
+**[Watch the demo](https://drive.google.com/file/d/1RSDVAvnylJygHTpFqQcPyiU3Z8l3tO0D/view?usp=sharing)** — architecture walkthrough, then a live run: the agent writes to memory, survives a restart, schedules its own wake-up, and blocks on a human approval before touching the filesystem.
 
 ```
                  ┌──────────────┐
